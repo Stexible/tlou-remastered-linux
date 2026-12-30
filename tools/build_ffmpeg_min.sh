@@ -32,8 +32,7 @@ rm -rf "$prefix/usr"
 # Keep pkg-config paths relative to this portable installation.
 for pc in "$prefix"/lib/pkgconfig/*.pc; do
     [[ -f $pc ]] || continue
-    sed -i -e "s|^prefix=.*|prefix=$prefix|" -e 's|^libdir=${prefix}/libdir=.*|libdir=${prefix}/lib|' \
-        -e 's|^libdir=.*|libdir=${prefix}/lib|' -e 's|^includedir=.*|includedir=${prefix}/include|' "$pc"
+    sed -i -e "s|^prefix=.*|prefix=$prefix|"        -e 's|^libdir=.*|libdir=${prefix}/lib|' -e 's|^includedir=.*|includedir=${prefix}/include|' "$pc"
 done
 # LGPL 2.1: its text ships with the libraries (package_linux.sh copies it to licenses/ffmpeg).
 mkdir -p "$prefix/share/licenses/ffmpeg"
